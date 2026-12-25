@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "defaultProfile": "sample",
+  "profiles": [
+    {
+      "id": "sample",
+      "name": "Demo Workspace",
+      "ssh": {
+        "host": "ssh.example.invalid",
+        "port": 22,
+        "user": "example-tunnel-user",
+        "hostKeySHA256": "REPLACE_WITH_VERIFIED_SHA256_FINGERPRINT",
+        "identityFile": "demo-user.key"
+      },
+      "forward": {
+        "listenPort": 8443,
+        "targetHost": "192.0.2.42",
+        "targetPort": 8443
+      },
+      "web": {
+        "url": "http://demo.localhost:8443/projects",
+        "health": {
+          "path": "/projects",
+          "status": 200,
+          "bodyContains": "demo-ready"
+        },
+        "passwordRef": "sample-web"
+      },
+      "network": {
+        "mode": "system"
+      },
+      "autoConnect": true,
+      "openOnConnect": true,
+      "copyOnConnect": false,
+      "autoReconnect": true,
+      "fields": [
+        {
+          "id": "project",
+          "label": "Проект",
+          "type": "text",
+          "value": "Песочница"
+        },
+        {
+          "id": "login",
+          "label": "Логин",
+          "type": "text",
+          "value": "example-user"
+        },
+        {
+          "id": "sample-web",
+          "label": "Пароль сайта",
+          "type": "secret"
+        },
+        {
+          "id": "api-token",
+          "label": "API-ключ",
+          "type": "secret"
+        }
+      ]
+    }
+  ]
+}

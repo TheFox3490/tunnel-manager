@@ -1,0 +1,30 @@
+.local/
+dist/
+.DS_Store
+/tunnel-manager
+*.exe
+*.app/
+*.test
+*.log
+
+# Local profiles, private notes and credentials
+*.json
+!examples/*.example.json
+!examples/*.schema.json
+*.local.md
+*.key
+*.pem
+*.p12
+*.pfx
+*.ppk
+*.eml
+*.pub
+id_rsa*
+id_ed25519*
+id_ecdsa*
+.env
+.env.*
+.ssh/
+secrets/
+*.command
+!Local SSH.command

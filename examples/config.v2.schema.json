@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tunnel Manager 0.7",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "defaultProfile": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "ssh": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "host": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "port": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "user": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "hostKeySHA256": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "identityFile": {
+                "type": "string",
+                "pattern": "^[^/\\\\:]+$"
+              },
+              "hostKeyAlgorithm": {
+                "enum": [
+                  "",
+                  "ssh-ed25519"
+                ]
+              }
+            },
+            "required": [
+              "host",
+              "port",
+              "user",
+              "hostKeySHA256",
+              "identityFile"
+            ]
+          },
+          "forward": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "listenPort": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "targetHost": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "targetPort": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              }
+            },
+            "required": [
+              "listenPort",
+              "targetHost",
+              "targetPort"
+            ]
+          },
+          "web": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "login": {
+                "type": "string"
+              },
+              "passwordRef": {
+                "type": "string"
+              },
+              "health": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "status": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 599
+                  },
+                  "bodyContains": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "path",
+                  "status",
+                  "bodyContains"
+                ]
+              }
+            },
+            "required": [
+              "url",
+              "health"
+            ]
+          },
+          "network": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "mode": {
+                "enum": [
+                  "system",
+                  "interface"
+                ]
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "label": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "type": {
+                      "const": "text"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label",
+                    "type",
+                    "value"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "label": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "type": {
+                      "const": "secret"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label",
+                    "type"
+                  ]
+                }
+              ]
+            }
+          },
+          "autoConnect": {
+            "type": "boolean"
+          },
+          "autoReconnect": {
+            "type": "boolean"
+          },
+          "copyOnConnect": {
+            "type": "boolean"
+          },
+          "openOnConnect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "ssh",
+          "forward",
+          "web"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "defaultProfile",
+    "profiles"
+  ]
+}
